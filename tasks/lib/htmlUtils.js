@@ -57,6 +57,8 @@ var buildSimpleTocLink = function(name, anchorId) {
 };
 
 var adjustMarkdownHeaders = function(markdown, depth) {
+	// Treat lone carriage returns as line breaks without splitting CRLF pairs.
+	markdown = markdown.replace(/\r(?!\n)/g, '\n');
 	markdown = markdown.replace(atxHeaderRegex, function (wholeMatch, m1, m2) {
 		var currentLevel = m1.length;
 		var newLevel = depth + currentLevel - 1;
